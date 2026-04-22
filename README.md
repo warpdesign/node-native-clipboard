@@ -9,7 +9,6 @@ A native Node.js module for clipboard file operations across Windows, macOS, and
 - ✅ Cross-platform support (Windows, macOS, Linux)
 - ✅ Multiple architectures (x64, ARM64)
 - ✅ No special permissions required
-- ✅ Written in Rust for memory safety and performance
 
 ## Installation
 
