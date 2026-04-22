@@ -1,0 +1,36 @@
+{
+  "name": "native-clipboard",
+  "version": "1.0.0",
+  "description": "Native Node.js module for clipboard file operations across Windows, macOS, and Linux",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "scripts": {
+    "build": "napi build --platform --release -o build",
+    "build:debug": "napi build --platform -o build",
+    "build:mac": "napi build --platform --release --target x86_64-apple-darwin -o build && napi build --platform --release --target aarch64-apple-darwin -o build",
+    "build:linux": "napi build --platform --release --target x86_64-unknown-linux-gnu -o build && napi build --platform --release --target aarch64-unknown-linux-gnu -o build",
+    "build:win": "napi build --platform --release --target x86_64-pc-windows-msvc -o build && napi build --platform --release --target aarch64-pc-windows-msvc -o build",
+    "build:win:cross": "cargo xwin build --release --target x86_64-pc-windows-msvc && cargo xwin build --release --target aarch64-pc-windows-msvc && mkdir -p build && cp target/x86_64-pc-windows-msvc/release/native_clipboard.dll build/native-clipboard.win32-x64-msvc.node && cp target/aarch64-pc-windows-msvc/release/native_clipboard.dll build/native-clipboard.win32-arm64-msvc.node",
+    "build:all": "npm run build:mac && npm run build:linux && npm run build:win",
+    "build:all:cross": "npm run build:mac && npm run build:linux && npm run build:win:cross",
+    "test": "node test/index.test.js",
+    "example": "node examples/visual-test.js"
+  },
+  "napi": {
+    "binaryName": "native-clipboard",
+    "targets": [
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu"
+    ]
+  },
+  "keywords": ["clipboard", "native", "file", "copy", "paste", "napi"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@napi-rs/cli": "^3.6.2"
+  }
+}
