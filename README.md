@@ -83,20 +83,10 @@ if (files) {
 - No special permissions required
 
 #### Linux
-- Requires `xclip`, `xsel`, or `wl-clipboard` to be installed
-- **X11**: Install `xclip` or `xsel`
-  ```bash
-  # Ubuntu/Debian
-  sudo apt-get install xclip
-
-  # or
-  sudo apt-get install xsel
-  ```
-- **Wayland**: Install `wl-clipboard`
-  ```bash
-  sudo apt-get install wl-clipboard
-  ```
-- Automatically detects the display server and uses the appropriate tool
+- Native support for both X11 and Wayland
+- No external tools required
+- Automatically detects display server (X11 or Wayland)
+- Works out-of-the-box on all major distributions
 
 ## Building from Source
 
@@ -213,11 +203,13 @@ rustup target add aarch64-unknown-linux-gnu
 npm run build:linux
 ```
 
+**Note:** No external clipboard utilities needed - native support for both X11 and Wayland is built-in.
+
 **Output** (in `build/` directory):
 - `build/native-clipboard.linux-x64-gnu.node`
 - `build/native-clipboard.linux-arm64-gnu.node`
 
-**Testing:** Copy the `.node` files to a Linux machine, install `xclip` or `xsel`, and run `npm test`
+**Testing:** Copy the `.node` files to a Linux machine and run `npm test` - no external tools needed!
 
 ### Build All Platforms at Once (from macOS)
 
@@ -275,7 +267,6 @@ npm run build
 - Build essentials: `sudo apt-get install build-essential`
 - [Rust](https://www.rust-lang.org/)
 - [Node.js](https://nodejs.org/)
-- Clipboard tools: `sudo apt-get install xclip` (or `xsel` or `wl-clipboard`)
 
 ```bash
 # Build
@@ -315,19 +306,6 @@ You can also test manually:
 - Or copy files in your file manager, then run `paste()` to read them
 
 ## Troubleshooting
-
-### Linux: "No clipboard tool found"
-
-Install one of the required clipboard utilities:
-```bash
-# For X11
-sudo apt-get install xclip
-# or
-sudo apt-get install xsel
-
-# For Wayland
-sudo apt-get install wl-clipboard
-```
 
 ### macOS: "NSPasteboard class not found"
 
@@ -369,7 +347,7 @@ native-clipboard/
 - **Language**: Rust with N-API bindings via `napi-rs`
 - **macOS**: Direct Objective-C bindings to `NSPasteboard`
 - **Windows**: `clipboard-win` crate (`CF_HDROP` format)
-- **Linux**: Shells out to system clipboard utilities (`xclip`/`xsel`/`wl-clipboard`)
+- **Linux**: Native `arboard` crate (X11 via `x11rb`, Wayland via `wl-clipboard-rs`)
 
 ## Performance
 
