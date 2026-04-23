@@ -14,7 +14,9 @@
     "build:all": "npm run build:mac && npm run build:linux && npm run build:win",
     "build:all:cross": "npm run build:mac && npm run build:linux && npm run build:win:cross",
     "test": "node test/index.test.js",
-    "example": "node examples/visual-test.js"
+    "example": "node examples/visual-test.js",
+    "listen": "node examples/listen-test.js",
+    "listen:custom": "node examples/listen-custom-interval.js"
   },
   "napi": {
     "binaryName": "native-clipboard",
@@ -27,9 +29,26 @@
       "aarch64-unknown-linux-gnu"
     ]
   },
-  "keywords": ["clipboard", "native", "file", "copy", "paste", "napi"],
-  "author": "",
+  "keywords": ["clipboard", "native", "file", "copy", "paste", "napi", "listen", "monitor", "watch"],
+  "author": "waprdesign",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/waprdesign/native-clipboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/waprdesign/native-clipboard/issues"
+  },
+  "homepage": "https://github.com/waprdesign/native-clipboard#readme",
+  "files": [
+    "src/",
+    "build/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
   "devDependencies": {
     "@napi-rs/cli": "^3.6.2"
   }

@@ -58,6 +58,55 @@ if (files) {
 }
 ```
 
+### `listen(callback, options): listenerId`
+
+Monitor clipboard changes and receive notifications.
+
+- **callback(event)**: Function called when clipboard changes
+  - `event.files`: Array of file paths (or `null` if no files)
+  - `event.timestamp`: Unix timestamp (seconds) of the change
+- **options** (optional): Configuration object
+  - `options.interval`: Polling interval in milliseconds (default: 2000)
+- **Returns**: Numeric listener ID (use with `unlisten()`)
+
+**Example:**
+```javascript
+const { listen, unlisten } = require('native-clipboard');
+
+// Default 2-second polling
+const listenerId = listen((event) => {
+  console.log('Clipboard changed!');
+  if (event.files) {
+    console.log('New files:', event.files);
+  }
+});
+
+// Custom 5-second polling
+const listenerId2 = listen((event) => {
+  console.log('Files:', event.files);
+}, { interval: 5000 });
+
+// Stop listening
+unlisten(listenerId);
+```
+
+**Notes:**
+- Uses polling to detect changes (checks every 2 seconds by default)
+- Initial clipboard state is captured but doesn't trigger callback
+- Works on all platforms (Windows, macOS, Linux)
+- Multiple listeners can run simultaneously with different intervals
+
+### `unlisten(listenerId): void`
+
+Stop monitoring clipboard changes.
+
+- **listenerId**: ID returned from `listen()`
+
+**Example:**
+```javascript
+unlisten(listenerId);
+```
+
 ## Platform Support
 
 | Platform | Architecture | Status |
