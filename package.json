@@ -14,7 +14,9 @@
     "build:all": "npm run build:mac && npm run build:linux && npm run build:win",
     "build:all:cross": "npm run build:mac && npm run build:linux && npm run build:win:cross",
     "test": "node test/index.test.js",
-    "example": "node examples/visual-test.js"
+    "example": "node examples/visual-test.js",
+    "listen": "node examples/listen-test.js",
+    "listen:custom": "node examples/listen-custom-interval.js"
   },
   "napi": {
     "binaryName": "native-clipboard",

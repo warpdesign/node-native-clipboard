@@ -139,5 +139,105 @@ if (!nativeBinding) {
 
 const { copy, paste } = nativeBinding
 
+// Clipboard monitoring
+let listenerIdCounter = 0
+const listeners = new Map()
+
+/**
+ * Listen for clipboard changes
+ * @param {Function} callback - Called when clipboard changes: callback({ files, timestamp })
+ * @param {Object} options - Configuration options
+ * @param {number} options.interval - Polling interval in milliseconds (default: 2000)
+ * @returns {number} Listener ID
+ */
+function listen(callback, options = {}) {
+  const interval = options.interval || 2000 // Default 2 seconds
+  const listenerId = ++listenerIdCounter
+
+  // Initialize with current clipboard state
+  let lastFiles
+  try {
+    lastFiles = paste()
+  } catch (e) {
+    lastFiles = null // If paste fails, start with null
+  }
+
+  let stopped = false
+  let timeoutId
+
+  // Polling function using setTimeout (not setInterval)
+  // This ensures each poll completes before scheduling the next
+  function poll() {
+    if (stopped) return
+
+    try {
+      const currentFiles = paste()
+
+      // Check if content changed
+      const changed = !areFileListsEqual(lastFiles, currentFiles)
+
+      if (changed) {
+        // Clipboard changed! Trigger callback
+        callback({
+          files: currentFiles,
+          timestamp: Date.now() / 1000 // Unix timestamp in seconds
+        })
+      }
+
+      lastFiles = currentFiles
+    } catch (error) {
+      console.error('Clipboard listen error:', error)
+    }
+
+    // Schedule next poll
+    timeoutId = setTimeout(poll, interval)
+  }
+
+  // Start polling
+  timeoutId = setTimeout(poll, interval)
+
+  listeners.set(listenerId, { timeoutId, stop: () => { stopped = true } })
+
+  return listenerId
+}
+
+/**
+ * Stop listening to clipboard changes
+ * @param {number} listenerId - ID returned from listen()
+ */
+function unlisten(listenerId) {
+  const listener = listeners.get(listenerId)
+  if (listener) {
+    listener.stop()
+    clearTimeout(listener.timeoutId)
+    listeners.delete(listenerId)
+  }
+}
+
+/**
+ * Helper: Compare two file lists for equality
+ * Uses simple length check and early exit for performance with large lists
+ * @private
+ */
+function areFileListsEqual(a, b) {
+  // Both null or undefined
+  if (a == null && b == null) return true
+
+  // One is null, other isn't
+  if (a == null || b == null) return false
+
+  // Different lengths - fast check for large lists
+  if (a.length !== b.length) return false
+
+  // Compare each path - exits early on first difference
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false
+  }
+
+  return true
+}
+
 module.exports.copy = copy
 module.exports.paste = paste
+module.exports.listen = listen
+module.exports.unlisten = unlisten

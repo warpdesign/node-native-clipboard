@@ -1,4 +1,4 @@
-const { copy, paste } = require('../src/index.js');
+const { copy, paste, listen, unlisten } = require('../src/index.js');
 const readline = require('readline');
 
 const rl = readline.createInterface({
@@ -44,13 +44,13 @@ function parsePaths(input) {
   return paths;
 }
 
-function showMenu() {                                                              
-    console.log('\n=== Clipboard Tester ===');                                       
-    console.log('1. Copy files to clipboard');                                       
-    console.log('2. Paste files from clipboard');                                    
-    console.log('3. Copy your home directory');                                      
-    console.log('4. Clear clipboard (copy empty)');                                  
-    console.log('5. Exit');                                                          
+function showMenu() {
+    console.log('\n=== Clipboard Tester ===');
+    console.log('1. Copy files to clipboard');
+    console.log('2. Paste files from clipboard');
+    console.log('3. Copy your home directory');
+    console.log('4. Listen for clipboard changes');
+    console.log('5. Exit');
     console.log();                                                                   
                                                                                      
     rl.question('Choose an option: ', (answer) => {                                  
@@ -85,14 +85,32 @@ function showMenu() {
           break;
 
         case '4':
-          console.log('(Clearing clipboard not directly supported)');
-          console.log('Just copy something else in your file manager');
-          showMenu();
-          break;                                                                     
-                                                                                     
-        case '5':                                                                    
+          console.log('👂 Starting clipboard listener...');
+          console.log('Polling every 2 seconds. Try copying files!');
+          console.log('Press any key to stop and return to menu.\n');
+
+          const listenerId = listen((event) => {
+            console.log('📋 Clipboard changed!');
+            console.log('  Files:', event.files || 'none');
+            console.log('  Time:', new Date(event.timestamp * 1000).toISOString());
+            console.log();
+          });
+
+          // Wait for any keypress to stop listening
+          process.stdin.setRawMode(true);
+          process.stdin.resume();
+          process.stdin.once('data', () => {
+            process.stdin.setRawMode(false);
+            process.stdin.pause();
+            unlisten(listenerId);
+            console.log('\n✓ Stopped listening');
+            showMenu();
+          });
+          break;
+
+        case '5':
           console.log('Goodbye!');
-          rl.close();                                                                
+          rl.close();
           break;                                                                     
                                                                                      
         default:                                                                     
