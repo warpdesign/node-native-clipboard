@@ -1,4 +1,4 @@
-# native-clipboard
+# node-native-clipboard
 
 A native Node.js module for clipboard file operations across Windows, macOS, and Linux.
 
@@ -13,13 +13,13 @@ A native Node.js module for clipboard file operations across Windows, macOS, and
 ## Installation
 
 ```bash
-npm install native-clipboard
+npm install node-native-clipboard
 ```
 
 ## Usage
 
 ```javascript
-const { copy, paste } = require('native-clipboard');
+const { copy, paste } = require('node-native-clipboard');
 
 // Copy files to clipboard
 copy(['/path/to/file1.txt', '/path/to/file2.txt']);

@@ -1,6 +1,6 @@
 {
-  "name": "native-clipboard",
-  "version": "1.0.0",
+  "name": "node-native-clipboard",
+  "version": "1.0.2",
   "description": "Native Node.js module for clipboard file operations across Windows, macOS, and Linux",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -10,7 +10,7 @@
     "build:mac": "napi build --platform --release --target x86_64-apple-darwin -o build && napi build --platform --release --target aarch64-apple-darwin -o build",
     "build:linux": "napi build --platform --release --target x86_64-unknown-linux-gnu -o build && napi build --platform --release --target aarch64-unknown-linux-gnu -o build",
     "build:win": "napi build --platform --release --target x86_64-pc-windows-msvc -o build && napi build --platform --release --target aarch64-pc-windows-msvc -o build",
-    "build:win:cross": "cargo xwin build --release --target x86_64-pc-windows-msvc && cargo xwin build --release --target aarch64-pc-windows-msvc && mkdir -p build && cp target/x86_64-pc-windows-msvc/release/native_clipboard.dll build/native-clipboard.win32-x64-msvc.node && cp target/aarch64-pc-windows-msvc/release/native_clipboard.dll build/native-clipboard.win32-arm64-msvc.node",
+    "build:win:cross": "cargo xwin build --release --target x86_64-pc-windows-msvc && cargo xwin build --release --target aarch64-pc-windows-msvc && mkdir -p build && cp target/x86_64-pc-windows-msvc/release/node_native_clipboard.dll build/node-native-clipboard.win32-x64-msvc.node && cp target/aarch64-pc-windows-msvc/release/node_native_clipboard.dll build/node-native-clipboard.win32-arm64-msvc.node",
     "build:all": "npm run build:mac && npm run build:linux && npm run build:win",
     "build:all:cross": "npm run build:mac && npm run build:linux && npm run build:win:cross",
     "test": "node test/index.test.js",
@@ -19,7 +19,7 @@
     "listen:custom": "node examples/listen-custom-interval.js"
   },
   "napi": {
-    "binaryName": "native-clipboard",
+    "binaryName": "node-native-clipboard",
     "targets": [
       "x86_64-pc-windows-msvc",
       "aarch64-pc-windows-msvc",
@@ -34,12 +34,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/waprdesign/native-clipboard.git"
+    "url": "https://github.com/waprdesign/node-native-clipboard.git"
   },
   "bugs": {
-    "url": "https://github.com/waprdesign/native-clipboard/issues"
+    "url": "https://github.com/waprdesign/node-native-clipboard/issues"
   },
-  "homepage": "https://github.com/waprdesign/native-clipboard#readme",
+  "homepage": "https://github.com/waprdesign/node-native-clipboard#readme",
   "files": [
     "src/",
     "build/",

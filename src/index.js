@@ -29,20 +29,20 @@ switch (platform) {
   case 'darwin':
     switch (arch) {
       case 'x64':
-        localFileExisted = existsSync(join(buildDir, 'native-clipboard.darwin-x64.node'))
+        localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.darwin-x64.node'))
         try {
           if (localFileExisted) {
-            nativeBinding = require(join(buildDir, 'native-clipboard.darwin-x64.node'))
+            nativeBinding = require(join(buildDir, 'node-native-clipboard.darwin-x64.node'))
           }
         } catch (e) {
           loadError = e
         }
         break
       case 'arm64':
-        localFileExisted = existsSync(join(buildDir, 'native-clipboard.darwin-arm64.node'))
+        localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.darwin-arm64.node'))
         try {
           if (localFileExisted) {
-            nativeBinding = require(join(buildDir, 'native-clipboard.darwin-arm64.node'))
+            nativeBinding = require(join(buildDir, 'node-native-clipboard.darwin-arm64.node'))
           }
         } catch (e) {
           loadError = e
@@ -55,20 +55,20 @@ switch (platform) {
   case 'win32':
     switch (arch) {
       case 'x64':
-        localFileExisted = existsSync(join(buildDir, 'native-clipboard.win32-x64-msvc.node'))
+        localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.win32-x64-msvc.node'))
         try {
           if (localFileExisted) {
-            nativeBinding = require(join(buildDir, 'native-clipboard.win32-x64-msvc.node'))
+            nativeBinding = require(join(buildDir, 'node-native-clipboard.win32-x64-msvc.node'))
           }
         } catch (e) {
           loadError = e
         }
         break
       case 'arm64':
-        localFileExisted = existsSync(join(buildDir, 'native-clipboard.win32-arm64-msvc.node'))
+        localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.win32-arm64-msvc.node'))
         try {
           if (localFileExisted) {
-            nativeBinding = require(join(buildDir, 'native-clipboard.win32-arm64-msvc.node'))
+            nativeBinding = require(join(buildDir, 'node-native-clipboard.win32-arm64-msvc.node'))
           }
         } catch (e) {
           loadError = e
@@ -82,19 +82,19 @@ switch (platform) {
     switch (arch) {
       case 'x64':
         if (isMusl()) {
-          localFileExisted = existsSync(join(buildDir, 'native-clipboard.linux-x64-musl.node'))
+          localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.linux-x64-musl.node'))
           try {
             if (localFileExisted) {
-              nativeBinding = require(join(buildDir, 'native-clipboard.linux-x64-musl.node'))
+              nativeBinding = require(join(buildDir, 'node-native-clipboard.linux-x64-musl.node'))
             }
           } catch (e) {
             loadError = e
           }
         } else {
-          localFileExisted = existsSync(join(buildDir, 'native-clipboard.linux-x64-gnu.node'))
+          localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.linux-x64-gnu.node'))
           try {
             if (localFileExisted) {
-              nativeBinding = require(join(buildDir, 'native-clipboard.linux-x64-gnu.node'))
+              nativeBinding = require(join(buildDir, 'node-native-clipboard.linux-x64-gnu.node'))
             }
           } catch (e) {
             loadError = e
@@ -103,19 +103,19 @@ switch (platform) {
         break
       case 'arm64':
         if (isMusl()) {
-          localFileExisted = existsSync(join(buildDir, 'native-clipboard.linux-arm64-musl.node'))
+          localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.linux-arm64-musl.node'))
           try {
             if (localFileExisted) {
-              nativeBinding = require(join(buildDir, 'native-clipboard.linux-arm64-musl.node'))
+              nativeBinding = require(join(buildDir, 'node-native-clipboard.linux-arm64-musl.node'))
             }
           } catch (e) {
             loadError = e
           }
         } else {
-          localFileExisted = existsSync(join(buildDir, 'native-clipboard.linux-arm64-gnu.node'))
+          localFileExisted = existsSync(join(buildDir, 'node-native-clipboard.linux-arm64-gnu.node'))
           try {
             if (localFileExisted) {
-              nativeBinding = require(join(buildDir, 'native-clipboard.linux-arm64-gnu.node'))
+              nativeBinding = require(join(buildDir, 'node-native-clipboard.linux-arm64-gnu.node'))
             }
           } catch (e) {
               loadError = e
