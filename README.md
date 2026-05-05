@@ -423,3 +423,11 @@ Contributions are welcome! Please:
 - ⚠️ Linux support (x64, ARM64) - built but untested
 - Cross-compilation from macOS
 - Basic copy/paste operations
+
+### 1.0.2
+
+- Adds listener API
+
+### 1.0.3
+
+- Fix repository links

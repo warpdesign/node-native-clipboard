@@ -1,6 +1,6 @@
 {
   "name": "node-native-clipboard",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Native Node.js module for clipboard file operations across Windows, macOS, and Linux",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -30,16 +30,16 @@
     ]
   },
   "keywords": ["clipboard", "native", "file", "copy", "paste", "napi", "listen", "monitor", "watch"],
-  "author": "waprdesign",
+  "author": "Nicolas Ramz",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/waprdesign/node-native-clipboard.git"
+    "url": "https://github.com/warpdesign/node-native-clipboard.git"
   },
   "bugs": {
-    "url": "https://github.com/waprdesign/node-native-clipboard/issues"
+    "url": "https://github.com/warpdesign/node-native-clipboard/issues"
   },
-  "homepage": "https://github.com/waprdesign/node-native-clipboard#readme",
+  "homepage": "https://github.com/warpdesign/node-native-clipboard#readme",
   "files": [
     "src/",
     "build/",
